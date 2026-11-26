@@ -6,6 +6,42 @@
  * Libyang (compiled) schema node handling.
  ******************************************************************************/
 
+ssize_t
+srepo_sch_node_name_with_pref(
+	const struct lysc_node * node,
+	char                     name[SREPO_XPATH_NODE_SIZE])
+{
+	srepo_assert(node);
+	srepo_assert(name);
+
+	const struct lysc_node * parent = srepo_sch_node_parent(node);
+	ssize_t                  len;
+
+	len = srepo_xpath_validate_node(node->name);
+	srepo_assert(len > 0);
+
+	if (parent && (parent->module != node->module)) {
+		size_t mlen = strnlen(node->module->name,
+		                      SREPO_XPATH_NODE_SIZE);
+
+		if ((mlen + 1 + len) >= SREPO_XPATH_NODE_SIZE)
+			return -ENAMETOOLONG;
+
+		memcpy(&name[0], node->module->name, mlen);
+		name[mlen] = ':';
+		memcpy(&name[mlen + 1], node->name, len);
+		len = mlen + 1 + len;
+	}
+	else
+		memcpy(&name[0], node->name, len);
+
+	name[len] = '\0';
+
+	srepo_assert(len > 0);
+
+	return len;
+}
+
 char *
 srepo_sch_node_path(const struct lysc_node * node)
 {

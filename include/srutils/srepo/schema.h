@@ -13,13 +13,16 @@ const char *
 srepo_sch_node_name(const struct lysc_node * node)
 {
 	srepo_assert(node);
+	srepo_assert(srepo_xpath_validate_node(node->name) > 0);
 
-	const char * name = node->name;
-
-	srepo_assert(srepo_xpath_validate_node(name) > 0);
-
-	return name;
+	return node->name;
 }
+
+extern ssize_t
+srepo_sch_node_name_with_pref(
+	const struct lysc_node * node,
+	char                     name[SREPO_XPATH_NODE_SIZE])
+	__srepo_nonull(1, 2) __srepo_export;
 
 static inline __srepo_nonull(1) __warn_result
 uint16_t
