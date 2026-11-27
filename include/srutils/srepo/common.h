@@ -130,6 +130,16 @@ srepo_validate(sr_session_ctx_t * session, const char * module)
 	__srepo_nonull(1) __warn_result __srepo_export;
 
 extern sr_error_t
+srepo_diff_config(sr_session_ctx_t * session,
+                  sr_datastore_t     datastore,
+                  struct lyd_node ** diff_tree)
+	__srepo_nonull(1, 3) __warn_result __srepo_export;
+
+extern sr_error_t
+srepo_config_has_diff(sr_session_ctx_t * session, sr_datastore_t datastore)
+	__srepo_nonull(1) __warn_result __srepo_export;
+
+extern sr_error_t
 srepo_copy_config(sr_session_ctx_t * session,
                   const char *       module,
                   sr_datastore_t     datastore)

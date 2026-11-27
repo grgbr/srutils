@@ -1,5 +1,6 @@
 #include "common.h"
 #include <srutils/srepo/xpath.h>
+#include <srutils/srepo/data.h>
 
 sr_error_t
 srepo_ly_error(LY_ERR error)
@@ -192,6 +193,87 @@ srepo_validate(sr_session_ctx_t * session, const char * module)
 		srepo_abort();
 
 	return err;
+}
+
+sr_error_t
+srepo_diff_config(sr_session_ctx_t * session,
+                  sr_datastore_t     datastore,
+                  struct lyd_node ** diff_tree)
+{
+	srepo_assert(session);
+	srepo_assert(!srepo_has_changes(session));
+	srepo_assert((sr_session_get_ds(session) == SR_DS_STARTUP) ||
+	             (sr_session_get_ds(session) == SR_DS_RUNNING) ||
+	             (sr_session_get_ds(session) == SR_DS_CANDIDATE));
+	srepo_assert((datastore == SR_DS_STARTUP) ||
+	             (datastore == SR_DS_RUNNING) ||
+	             (datastore == SR_DS_CANDIDATE));
+	srepo_assert(sr_session_get_ds(session) != datastore);
+	srepo_assert(diff_tree);
+
+	sr_data_t *       left;
+	sr_datastore_t    orig;
+	sr_data_t *       right;
+	sr_error_t        ret;
+	LY_ERR            err;
+
+	ret = srepo_dat_load_data(session, "/*", 0, 0, &left);
+	if (ret != SR_ERR_OK)
+		return ret;
+
+	orig = sr_session_get_ds(session);
+	srepo_switch_dstore(session, datastore);
+	ret = srepo_dat_load_data(session, "/*", 0, 0, &right);
+	srepo_switch_dstore(session, orig);
+	if (ret != SR_ERR_OK)
+		goto free_left;
+
+	err = lyd_diff_siblings(left->tree, right->tree, 0, diff_tree);
+	srepo_assert(err != LY_EINVAL);
+	if (err == LY_SUCCESS) {
+		ret = SR_ERR_OK;
+		goto free_right;
+	}
+
+	if (err == LY_EMEM)
+		srepo_abort();
+
+	ret = srepo_ly_error(err);
+
+free_right:
+	srepo_dat_release_data(right);
+free_left:
+	srepo_dat_release_data(left);
+
+	return ret;
+}
+
+sr_error_t
+srepo_config_has_diff(sr_session_ctx_t * session, sr_datastore_t datastore)
+{
+	srepo_assert(session);
+	srepo_assert(!srepo_has_changes(session));
+	srepo_assert((sr_session_get_ds(session) == SR_DS_STARTUP) ||
+	             (sr_session_get_ds(session) == SR_DS_RUNNING) ||
+	             (sr_session_get_ds(session) == SR_DS_CANDIDATE));
+	srepo_assert((datastore == SR_DS_STARTUP) ||
+	             (datastore == SR_DS_RUNNING) ||
+	             (datastore == SR_DS_CANDIDATE));
+	srepo_assert(sr_session_get_ds(session) != datastore);
+
+	sr_error_t        err;
+	struct lyd_node * diff;
+
+	err = srepo_diff_config(session, datastore, &diff);
+	if (err != SR_ERR_OK)
+		return err;
+
+	if (!diff)
+		return SR_ERR_NOT_FOUND;
+
+	srepo_dat_free_tree(diff);
+
+	return SR_ERR_OK;
 }
 
 sr_error_t
