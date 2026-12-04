@@ -153,6 +153,50 @@ srepo_sch_print_node_yang(struct ly_out *          printer,
 }
 
 sr_error_t
+srepo_sch_print_node_yang_stdio(FILE *                   stdio,
+                                const struct lysc_node * tree,
+                                bool                     nosub)
+{
+	srepo_assert(stdio);
+	srepo_assert(tree);
+
+	sr_error_t      ret;
+	struct ly_out * out;
+
+	ret = srepo_open_stdio_print(&out, stdio);
+	if (ret != SR_ERR_OK)
+		return ret;
+
+	ret = srepo_sch_print_node_yang(out, tree, nosub);
+
+	srepo_close_print(out);
+
+	return ret;
+}
+
+sr_error_t
+srepo_sch_print_node_yang_fd(int                      fd,
+                             const struct lysc_node * tree,
+                             bool                     nosub)
+{
+	srepo_assert(fd >= 0);
+	srepo_assert(tree);
+
+	sr_error_t      ret;
+	struct ly_out * out;
+
+	ret = srepo_open_fd_print(&out, fd);
+	if (ret != SR_ERR_OK)
+		return ret;
+
+	ret = srepo_sch_print_node_yang(out, tree, nosub);
+
+	srepo_close_print(out);
+
+	return ret;
+}
+
+sr_error_t
 srepo_sch_print_node_diag(struct ly_out *          printer,
                           const struct lysc_node * tree,
                           unsigned int             cols_nr)
@@ -175,6 +219,50 @@ srepo_sch_print_node_diag(struct ly_out *          printer,
 		srepo_abort();
 
 	return srepo_ly_error(err);
+}
+
+sr_error_t
+srepo_sch_print_node_diag_stdio(FILE *                   stdio,
+                                const struct lysc_node * tree,
+                                unsigned int             cols_nr)
+{
+	srepo_assert(stdio);
+	srepo_assert(tree);
+
+	sr_error_t      ret;
+	struct ly_out * out;
+
+	ret = srepo_open_stdio_print(&out, stdio);
+	if (ret != SR_ERR_OK)
+		return ret;
+
+	ret = srepo_sch_print_node_diag(out, tree, cols_nr);
+
+	srepo_close_print(out);
+
+	return ret;
+}
+
+sr_error_t
+srepo_sch_print_node_diag_fd(int                      fd,
+                             const struct lysc_node * tree,
+                             unsigned int             cols_nr)
+{
+	srepo_assert(fd >= 0);
+	srepo_assert(tree);
+
+	sr_error_t      ret;
+	struct ly_out * out;
+
+	ret = srepo_open_fd_print(&out, fd);
+	if (ret != SR_ERR_OK)
+		return ret;
+
+	ret = srepo_sch_print_node_diag(out, tree, cols_nr);
+
+	srepo_close_print(out);
+
+	return ret;
 }
 
 #endif /* defined(CONFIG_SREPO_PRINT) */
@@ -336,6 +424,50 @@ srepo_sch_print_module_yang(struct ly_out *           printer,
 }
 
 sr_error_t
+srepo_sch_print_module_yang_stdio(FILE *                    stdio,
+                                  const struct lys_module * module,
+                                  bool                      nosub)
+{
+	srepo_assert(stdio);
+	srepo_assert(module);
+
+	sr_error_t      ret;
+	struct ly_out * out;
+
+	ret = srepo_open_stdio_print(&out, stdio);
+	if (ret != SR_ERR_OK)
+		return ret;
+
+	ret = srepo_sch_print_module_yang(out, module, nosub);
+
+	srepo_close_print(out);
+
+	return ret;
+}
+
+sr_error_t
+srepo_sch_print_module_yang_fd(int                       fd,
+                               const struct lys_module * module,
+                               bool                      nosub)
+{
+	srepo_assert(fd >= 0);
+	srepo_assert(module);
+
+	sr_error_t      ret;
+	struct ly_out * out;
+
+	ret = srepo_open_fd_print(&out, fd);
+	if (ret != SR_ERR_OK)
+		return ret;
+
+	ret = srepo_sch_print_module_yang(out, module, nosub);
+
+	srepo_close_print(out);
+
+	return ret;
+}
+
+sr_error_t
 srepo_sch_print_module_diag(struct ly_out *           printer,
                             const struct lys_module * module,
                             unsigned int              cols_nr)
@@ -346,14 +478,10 @@ srepo_sch_print_module_diag(struct ly_out *           printer,
 	LY_ERR err;
 
 	/*
-	 * Note: line width argument is ignored when outputting module YANG
-	 * specification.
+	 * Note: the LYS_PRINT_NO_SUBSTMT option is ignored when outputting
+	 * node YANG tree diagram.
 	 */
-	err = lys_print_module(printer,
-	                       module,
-	                       LYS_OUT_TREE,
-	                       cols_nr,
-	                       0);
+	err = lys_print_module(printer, module, LYS_OUT_TREE, cols_nr, 0);
 	if (err == LY_SUCCESS)
 		return SR_ERR_OK;
 
@@ -362,6 +490,50 @@ srepo_sch_print_module_diag(struct ly_out *           printer,
 		srepo_abort();
 
 	return srepo_ly_error(err);
+}
+
+sr_error_t
+srepo_sch_print_module_diag_stdio(FILE *                    stdio,
+                                  const struct lys_module * module,
+                                  unsigned int              cols_nr)
+{
+	srepo_assert(stdio);
+	srepo_assert(module);
+
+	sr_error_t      ret;
+	struct ly_out * out;
+
+	ret = srepo_open_stdio_print(&out, stdio);
+	if (ret != SR_ERR_OK)
+		return ret;
+
+	ret = srepo_sch_print_module_diag(out, module, cols_nr);
+
+	srepo_close_print(out);
+
+	return ret;
+}
+
+sr_error_t
+srepo_sch_print_module_diag_fd(int                       fd,
+                               const struct lys_module * module,
+                               unsigned int              cols_nr)
+{
+	srepo_assert(fd >= 0);
+	srepo_assert(module);
+
+	sr_error_t      ret;
+	struct ly_out * out;
+
+	ret = srepo_open_fd_print(&out, fd);
+	if (ret != SR_ERR_OK)
+		return ret;
+
+	ret = srepo_sch_print_module_diag(out, module, cols_nr);
+
+	srepo_close_print(out);
+
+	return ret;
 }
 
 #endif /* defined(CONFIG_SREPO_PRINT) */

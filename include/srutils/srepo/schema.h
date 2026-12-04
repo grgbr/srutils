@@ -148,11 +148,24 @@ srepo_sch_walk_tree(const struct lysc_node * tree,
  * YANG top-level `module' statement only, i.e., do not print the module's
  * sub-statements.
  */
+
 extern sr_error_t
 srepo_sch_print_node_yang(struct ly_out *          printer,
                           const struct lysc_node * tree,
                           bool                     nosub)
 	__srepo_nonull(1, 2) __srepo_export;
+
+extern sr_error_t
+srepo_sch_print_node_yang_stdio(FILE *                   stdio,
+                                const struct lysc_node * tree,
+                                bool                     nosub)
+	__srepo_nonull(1, 2) __srepo_export;
+
+extern sr_error_t
+srepo_sch_print_node_yang_fd(int                      fd,
+                             const struct lysc_node * tree,
+                             bool                     nosub)
+	__srepo_nonull(2) __srepo_export;
 
 /**
  * Print the YANG tree diagram for the libyang schema node given in argument
@@ -163,6 +176,18 @@ srepo_sch_print_node_diag(struct ly_out *          printer,
                           const struct lysc_node * tree,
                           unsigned int             cols_nr)
 	__srepo_nonull(1, 2) __srepo_export;
+
+extern sr_error_t
+srepo_sch_print_node_diag_stdio(FILE *                   stdio,
+                                const struct lysc_node * tree,
+                                unsigned int             cols_nr)
+	__srepo_nonull(1, 2) __srepo_export;
+
+extern sr_error_t
+srepo_sch_print_node_diag_fd(int                      fd,
+                             const struct lysc_node * tree,
+                             unsigned int             cols_nr)
+	__srepo_nonull(2) __srepo_export;
 
 #endif /* defined(CONFIG_SREPO_PRINT) */
 
@@ -285,6 +310,18 @@ srepo_sch_print_module_yang(struct ly_out *           printer,
                             bool                      nosub)
 	__srepo_nonull(1, 2) __srepo_export;
 
+extern sr_error_t
+srepo_sch_print_module_yang_stdio(FILE *                    stdio,
+                                  const struct lys_module * module,
+                                  bool                      nosub)
+	__srepo_nonull(1, 2) __srepo_export;
+
+extern sr_error_t
+srepo_sch_print_module_yang_fd(int                       fd,
+                               const struct lys_module * module,
+                               bool                      nosub)
+	__srepo_nonull(2) __srepo_export;
+
 /**
  * Print the YANG tree diagram for the libyang module which name is given in
  * argument according to RFC 8340.
@@ -294,6 +331,18 @@ srepo_sch_print_module_diag(struct ly_out *           printer,
                             const struct lys_module * module,
                             unsigned int              cols_nr)
 	__srepo_nonull(1, 2) __srepo_export;
+
+extern sr_error_t
+srepo_sch_print_module_diag_stdio(FILE *                    stdio,
+                                  const struct lys_module * module,
+                                  unsigned int              cols_nr)
+	__srepo_nonull(1, 2) __srepo_export;
+
+extern sr_error_t
+srepo_sch_print_module_diag_fd(int                       fd,
+                               const struct lys_module * module,
+                               unsigned int              cols_nr)
+	__srepo_nonull(2) __srepo_export;
 
 #endif /* defined(CONFIG_SREPO_PRINT) */
 

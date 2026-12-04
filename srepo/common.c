@@ -438,4 +438,20 @@ srepo_open_stdio_print(struct ly_out ** printer, FILE * stdio)
 	return srepo_ly_error(ret);
 }
 
+sr_error_t
+srepo_open_fd_print(struct ly_out ** printer, int fd)
+{
+	srepo_assert(printer);
+	srepo_assert(fd >= 0);
+
+	LY_ERR ret;
+
+	ret = ly_out_new_fd(fd, printer);
+	srepo_assert(ret != LY_EINVAL);
+	if (ret == LY_EMEM)
+		srepo_abort();
+
+	return srepo_ly_error(ret);
+}
+
 #endif /* defined(CONFIG_SREPO_PRINT) */

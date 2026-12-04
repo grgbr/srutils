@@ -199,9 +199,13 @@ extern sr_error_t
 srepo_open_stdio_print(struct ly_out ** printer, FILE * stdio)
 	__srepo_nonull(1, 2) __warn_result __srepo_export;
 
+extern sr_error_t
+srepo_open_fd_print(struct ly_out ** printer, int fd)
+	__srepo_nonull(1) __warn_result __srepo_export;
+
 static inline __srepo_nonull(1)
 void
-srepo_close_stdio_print(struct ly_out * printer)
+srepo_close_print(struct ly_out * printer)
 {
 	srepo_assert(printer);
 
