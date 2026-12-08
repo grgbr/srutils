@@ -82,7 +82,9 @@ srepo_sch_node_parent(const struct lysc_node * node)
 {
 	srepo_assert(node);
 
+STROLL_IGNORE_WARN("-Wnonnull-compare")
 	return lysc_data_parent(node);
+STROLL_RESTORE_WARN
 }
 
 static inline __srepo_nonull(1) __warn_result
@@ -286,7 +288,7 @@ srepo_sch_module_path(const struct lys_module * module)
 	srepo_assert(module->name[0]);
 
 	char *  path;
-	ssize_t len;
+	ssize_t len __unused;
 
 	len = srepo_xpath_createf(&path, "/%s", module->name);
 	srepo_assert(len > 0);

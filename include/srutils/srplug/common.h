@@ -29,8 +29,6 @@
 
 #endif /* defined(CONFIG_SRPLUG_ASSERT) */
 
-#if defined(CONFIG_SRPLUG_DEBUG)
-
 struct srplug_feat {
 	const char * const name;
 	bool               on;
@@ -38,8 +36,8 @@ struct srplug_feat {
 
 #define SRPLUG_FEAT_SETUP(_name) \
 	{ \
-		.name   = _name, \
-		.on     = false \
+		.name = _name, \
+		.on   = false \
 	}
 
 extern sr_error_t
@@ -51,6 +49,8 @@ srplug_probe_feature(const struct ly_ctx * context,
 const struct lys_module *
 srplug_find_module(const struct ly_ctx * context, const char * module)
 	__srplug_nonull(1, 2) __srplug_export;
+
+#if defined(CONFIG_SRPLUG_DEBUG)
 
 extern sr_error_t
 srplug_change_debug(const sr_session_ctx_t * session,
