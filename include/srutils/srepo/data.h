@@ -134,6 +134,13 @@ srepo_dat_node_dflt_as_str(const struct lyd_node * node)
  ******************************************************************************/
 
 extern sr_error_t
+srepo_dat_add_bypath(sr_session_ctx_t * session,
+                     const char *       path,
+                     const char *       origin,
+                     uint32_t           flags)
+	__srepo_nonull(1, 2) __srepo_export;
+
+extern sr_error_t
 srepo_dat_change_bypath(sr_session_ctx_t * session,
                         const char *       path,
                         const char *       value,

@@ -64,6 +64,43 @@ srepo_dat_node_dflt_as_bool(const struct lyd_node * node, bool * value)
  ******************************************************************************/
 
 sr_error_t
+srepo_dat_add_bypath(sr_session_ctx_t * session,
+                     const char *       path,
+                     const char *       origin,
+                     uint32_t           flags)
+{
+	srepo_assert(session);
+	srepo_assert((sr_session_get_ds((sr_session_ctx_t *)session) ==
+	              SR_DS_STARTUP) ||
+	             (sr_session_get_ds((sr_session_ctx_t *)session) ==
+	              SR_DS_RUNNING) ||
+	             (sr_session_get_ds((sr_session_ctx_t *)session) ==
+	              SR_DS_CANDIDATE) ||
+	             (sr_session_get_ds((sr_session_ctx_t *)session) ==
+	              SR_DS_OPERATIONAL));
+	srepo_assert(srepo_xpath_validate(path) > 0);
+	srepo_assert(!(flags & ~(SR_EDIT_DEFAULT |
+	                         SR_EDIT_STRICT |
+	                         SR_EDIT_ISOLATE)));
+
+	sr_error_t ret;
+
+	ret = sr_set_item_str(session,
+	                      path,
+	                      NULL,
+	                      origin,
+	                      SR_EDIT_NON_RECURSIVE | flags);
+	if (ret == SR_ERR_OK)
+		return SR_ERR_OK;
+
+	srepo_assert(ret != SR_ERR_INVAL_ARG);
+	if (ret == SR_ERR_NO_MEMORY)
+		srepo_abort();
+
+	return ret;
+}
+
+sr_error_t
 srepo_dat_change_bypath(sr_session_ctx_t * session,
                         const char *       path,
                         const char *       value,
