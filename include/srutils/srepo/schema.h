@@ -113,10 +113,11 @@ srepo_sch_leaf_dflt(const struct lysc_node_leaf * leaf)
 
 extern sr_error_t
 srepo_sch_validate_value(const struct lysc_node *  node,
+                         const struct lyd_node *   context_node,
                          const char *              value,
                          size_t                    length,
                          const struct lysc_type ** type)
-	__srepo_nonull(1) __warn_result __srepo_export;
+	__srepo_nonull(1, 3) __warn_result __srepo_export;
 
 /******************************************************************************
  * Searching / browsing YANG (compiled) schema nodes / trees.

@@ -19,11 +19,11 @@ srepo_ly_error(LY_ERR error)
 	case LY_ENOTFOUND:
 		return SR_ERR_NOT_FOUND;
 	case LY_EVALID:
+	case LY_EINCOMPLETE:
 		return SR_ERR_VALIDATION_FAILED;
 	case LY_EDENIED:
 		return SR_ERR_OPERATION_FAILED;
 	case LY_EINT:
-	case LY_EINCOMPLETE:
 	case LY_ERECOMPILE:
 	case LY_ENOT:
 	case LY_EOTHER:

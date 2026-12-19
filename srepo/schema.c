@@ -63,6 +63,7 @@ srepo_sch_node_path(const struct lysc_node * node)
 
 sr_error_t
 srepo_sch_validate_value(const struct lysc_node *  node,
+                         const struct lyd_node *   context_node,
                          const char *              value,
                          size_t                    length,
                          const struct lysc_type ** type)
@@ -73,11 +74,12 @@ srepo_sch_validate_value(const struct lysc_node *  node,
 
 	LY_ERR err;
 
-	err = lyd_value_validate(node, value, length, NULL, type, NULL);
+	err = lyd_value_validate(node, value, length, context_node, type, NULL);
 	if (err == LY_SUCCESS)
 		return SR_ERR_OK;
 
-	srepo_assert(err != LY_EINCOMPLETE);
+
+	srepo_assert(!context_node || (err != LY_EINCOMPLETE));
 
 	return srepo_ly_error(err);
 }
